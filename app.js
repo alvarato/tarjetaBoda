@@ -17,6 +17,142 @@
     fromName: 'Invitación Boda 11.09.2027',
   };
 
+  // Clave persistente en el dispositivo del invitado para recordar que ya envió su confirmación
+  const RSVP_STORAGE_KEY = 'boda_2027_info_enviada';
+  // Fecha objetivo de la boda (11 de septiembre de 2027, hora de España CEST UTC+2)
+  const WEDDING_DATE_MS = new Date('2027-09-11T00:00:00+02:00').getTime();
+
+  // Traducciones completas: Español (?lang=es), Inglés (?lang=en) y Ruso (?lang=ru)
+  const TRANSLATIONS = {
+    es: {
+      pageTitle: '¡Nos casamos! — 11.09.2027',
+      openMe: '¡Ábreme!',
+      weAreMarried: '¡Nos casamos!',
+      envelopeAriaClosed: 'Abrir sobre de invitación',
+      envelopeAriaOpen: 'Sobre abierto, pulsa para ver más información',
+      moreInfoCta: 'Haz clic aquí para más información',
+      detailsMessage:
+        'Con mucha ilusión os adelantamos nuestra boda. Más adelante os enviaremos todos los detalles y el programa completo. ¡Apuntad la fecha!',
+      dateLabel: 'Fecha:',
+      venueLabel: 'Lugar:',
+      venueAddress: 'La Masoveria del Bosc, Finca Bosc Nou, 43800 Valls, Provincia de Tarragona, España',
+      rsvpCta: 'Confirmar asistencia',
+      rsvpTitle: 'Confirmar asistencia',
+      rsvpSubtitle: 'Indica tu nombre, pareja o familia',
+      primaryGuest: 'Invitado/a principal',
+      companionTitle: (n) => `Acompañante ${n}`,
+      removeCompanionAria: (n) => `Eliminar acompañante ${n}`,
+      namePlaceholder: 'Nombre y apellido',
+      attendYes: 'Sí, vendré',
+      attendMaybe: 'Tal vez',
+      allergiesPlaceholder: 'Alergias o restricciones',
+      addGuest: '+ Añadir acompañante / familia',
+      contactPlaceholder: 'Teléfono o email',
+      submitRsvp: 'Enviar confirmación',
+      submittingRsvp: 'Enviando…',
+      errorMissingName: 'Por favor, indica el nombre del invitado/a principal.',
+      errorNetwork: 'No pudimos enviar tu confirmación. Revisa tu conexión e inténtalo de nuevo.',
+      thanksTitle: '¡Gracias!',
+      thanksMessage: '¡Gracias! Con mucha ilusión esperamos veros y compartir este momento tan especial.',
+      statusConfirmed: 'Confirmado',
+      statusNoted: '¡Anotado!',
+      countdownHeading: 'Faltan…',
+      cdDays: 'Días',
+      cdHours: 'Horas',
+      cdMinutes: 'Min',
+      cdSeconds: 'Seg',
+      celebrate: '¡Hoy es el gran día! ♥',
+    },
+    en: {
+      pageTitle: "We're getting married! — 11.09.2027",
+      openMe: 'Open me!',
+      weAreMarried: "We're getting married!",
+      envelopeAriaClosed: 'Open wedding invitation envelope',
+      envelopeAriaOpen: 'Envelope opened, tap for more details',
+      moreInfoCta: 'Tap here for more information',
+      detailsMessage:
+        'We are so excited to share the news of our wedding with you. We will send all the details and the full schedule later on. Save the date!',
+      dateLabel: 'Date:',
+      venueLabel: 'Venue:',
+      venueAddress: 'La Masoveria del Bosc, Finca Bosc Nou, 43800 Valls, Tarragona, Spain',
+      rsvpCta: 'Confirm attendance',
+      rsvpTitle: 'Confirm attendance',
+      rsvpSubtitle: 'Enter your name, partner or family',
+      primaryGuest: 'Main guest',
+      companionTitle: (n) => `Guest ${n}`,
+      removeCompanionAria: (n) => `Remove guest ${n}`,
+      namePlaceholder: 'Full name',
+      attendYes: "Yes, I'll be there",
+      attendMaybe: 'Maybe',
+      allergiesPlaceholder: 'Allergies or dietary needs',
+      addGuest: '+ Add guest / family member',
+      contactPlaceholder: 'Phone or email',
+      submitRsvp: 'Send confirmation',
+      submittingRsvp: 'Sending…',
+      errorMissingName: "Please enter the main guest's name.",
+      errorNetwork: "We couldn't send your confirmation. Please check your connection and try again.",
+      thanksTitle: 'Thank you!',
+      thanksMessage: 'Thank you! We are so excited to see you and share this special moment together.',
+      statusConfirmed: 'Confirmed',
+      statusNoted: 'Noted!',
+      countdownHeading: 'Countdown',
+      cdDays: 'Days',
+      cdHours: 'Hours',
+      cdMinutes: 'Min',
+      cdSeconds: 'Sec',
+      celebrate: 'Today is the big day! ♥',
+    },
+    ru: {
+      pageTitle: 'Мы женимся! — 11.09.2027',
+      openMe: 'Открой меня!',
+      weAreMarried: 'Мы женимся!',
+      envelopeAriaClosed: 'Открыть конверт с приглашением',
+      envelopeAriaOpen: 'Конверт открыт, нажмите, чтобы узнать подробности',
+      moreInfoCta: 'Нажмите здесь, чтобы узнать подробности',
+      detailsMessage:
+        'С огромной радостью сообщаем вам о нашей свадьбе. Позже мы пришлём все подробности и полную программу дня. Сохраните эту дату!',
+      dateLabel: 'Дата:',
+      venueLabel: 'Место:',
+      venueAddress: 'La Masoveria del Bosc, Finca Bosc Nou, 43800 Valls, Таррагона, Испания',
+      rsvpCta: 'Подтвердить участие',
+      rsvpTitle: 'Подтвердить участие',
+      rsvpSubtitle: 'Укажите ваше имя, пару или семью',
+      primaryGuest: 'Основной гость',
+      companionTitle: (n) => `Спутник ${n}`,
+      removeCompanionAria: (n) => `Удалить спутника ${n}`,
+      namePlaceholder: 'Имя и фамилия',
+      attendYes: 'Да, приду',
+      attendMaybe: 'Возможно',
+      allergiesPlaceholder: 'Аллергии или ограничения в еде',
+      addGuest: '+ Добавить спутника / члена семьи',
+      contactPlaceholder: 'Телефон или email',
+      submitRsvp: 'Отправить ответ',
+      submittingRsvp: 'Отправка…',
+      errorMissingName: 'Пожалуйста, укажите имя основного гостя.',
+      errorNetwork: 'Не удалось отправить ответ. Проверьте интернет и попробуйте снова.',
+      thanksTitle: 'Спасибо!',
+      thanksMessage: 'Спасибо! Мы с нетерпением ждём встречи, чтобы разделить с вами этот особенный день.',
+      statusConfirmed: 'Подтверждено',
+      statusNoted: 'Записано!',
+      countdownHeading: 'До свадьбы…',
+      cdDays: 'Дней',
+      cdHours: 'Часов',
+      cdMinutes: 'Мин',
+      cdSeconds: 'Сек',
+      celebrate: 'Сегодня тот самый день! ♥',
+    },
+  };
+
+  function resolveLanguage(savedLang) {
+    const param = (new URLSearchParams(window.location.search).get('lang') || '').trim().toLowerCase();
+    if (TRANSLATIONS[param]) return param;
+    if (savedLang && TRANSLATIONS[savedLang]) return savedLang;
+    return 'es';
+  }
+
+  let currentLang = 'es';
+  let t = TRANSLATIONS.es;
+
   const screens = {
     envelope: document.getElementById('screen-envelope'),
     details: document.getElementById('screen-details'),
@@ -32,7 +168,6 @@
   const btnCoupleInfo = document.getElementById('btn-couple-info');
   const btnGoRsvp = document.getElementById('btn-go-rsvp');
   const btnAddGuest = document.getElementById('btn-add-guest');
-  const btnBackHome = document.getElementById('btn-back-home');
 
   const rsvpForm = document.getElementById('rsvp-form');
   const guestList = document.getElementById('guest-list');
@@ -44,9 +179,115 @@
   const formError = document.getElementById('form-error');
   const confirmedStatus = document.getElementById('confirmed-status');
 
+  const countdownContainer = document.getElementById('wedding-countdown');
+  const cdDays = document.getElementById('cd-days');
+  const cdHours = document.getElementById('cd-hours');
+  const cdMinutes = document.getElementById('cd-minutes');
+  const cdSeconds = document.getElementById('cd-seconds');
+
   let currentScreen = 'envelope';
   let isEnvelopeOpen = false;
   let isSubmitting = false;
+  let countdownTimerId = null;
+
+  /**
+   * Lee el estado guardado de si este dispositivo ya confirmó asistencia
+   */
+  function getSavedSubmission() {
+    try {
+      const raw = localStorage.getItem(RSVP_STORAGE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      return parsed && parsed.infoEnviada ? parsed : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /**
+   * Guarda en localStorage que este invitado ya envió su confirmación
+   */
+  function saveSubmissionState(attendance) {
+    try {
+      localStorage.setItem(
+        RSVP_STORAGE_KEY,
+        JSON.stringify({
+          infoEnviada: true,
+          attendance,
+          lang: currentLang,
+          savedAt: new Date().toISOString(),
+        })
+      );
+    } catch (_) {
+      // Ignora si el almacenamiento está bloqueado
+    }
+  }
+
+  /**
+   * Aplica las traducciones activas a toda la interfaz según ?lang=es|en|ru
+   */
+  function applyLanguage(langCode) {
+    currentLang = TRANSLATIONS[langCode] ? langCode : 'es';
+    t = TRANSLATIONS[currentLang];
+
+    document.documentElement.lang = currentLang;
+    document.title = t.pageTitle;
+
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.dataset.i18n;
+      if (typeof t[key] === 'string') {
+        el.textContent = t[key];
+      }
+    });
+
+    document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+      const key = el.dataset.i18nPlaceholder;
+      if (typeof t[key] === 'string') {
+        el.setAttribute('placeholder', t[key]);
+      }
+    });
+
+    envelope.setAttribute('aria-label', isEnvelopeOpen ? t.envelopeAriaOpen : t.envelopeAriaClosed);
+
+    // Sincroniza etiquetas de SVG accesibles
+    document.querySelector('.envelope__open-svg')?.setAttribute('aria-label', t.openMe);
+    document.querySelector('.envelope__married-svg')?.setAttribute('aria-label', t.weAreMarried);
+  }
+
+  /**
+   * Actualiza la cuenta atrás hasta el 11.09.2027
+   */
+  function updateCountdown() {
+    const diff = WEDDING_DATE_MS - Date.now();
+    if (diff <= 0) {
+      if (countdownTimerId) {
+        clearInterval(countdownTimerId);
+        countdownTimerId = null;
+      }
+      if (countdownContainer) {
+        countdownContainer.innerHTML = `<p class="countdown__celebrate">${t.celebrate}</p>`;
+      }
+      return;
+    }
+
+    const totalSeconds = Math.floor(diff / 1000);
+    const days = Math.floor(totalSeconds / 86400);
+    const hours = Math.floor((totalSeconds % 86400) / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
+    if (cdDays) cdDays.textContent = String(days);
+    if (cdHours) cdHours.textContent = String(hours).padStart(2, '0');
+    if (cdMinutes) cdMinutes.textContent = String(minutes).padStart(2, '0');
+    if (cdSeconds) cdSeconds.textContent = String(seconds).padStart(2, '0');
+  }
+
+  function startCountdown() {
+    updateCountdown();
+    if (!countdownTimerId) {
+      countdownTimerId = window.setInterval(updateCountdown, 1000);
+    }
+  }
 
   /**
    * Navegación suave entre pantallas
@@ -80,22 +321,35 @@
     envelope.classList.add('is-open');
     envelopeStage.classList.add('is-open');
     envelope.setAttribute('aria-expanded', 'true');
-    envelope.setAttribute('aria-label', 'Sobre abierto, pulsa para ver más información');
+    envelope.setAttribute('aria-label', t.envelopeAriaOpen);
     envelopeFooter.setAttribute('aria-hidden', 'false');
   }
 
-  /**
-   * Reinicia al sobre cerrado (Volver al inicio)
-   */
-  function resetToStart() {
-    isEnvelopeOpen = false;
-    envelope.classList.remove('is-open');
-    envelopeStage.classList.remove('is-open');
-    envelope.setAttribute('aria-expanded', 'false');
-    envelope.setAttribute('aria-label', 'Abrir sobre de invitación');
-    envelopeFooter.setAttribute('aria-hidden', 'true');
-    showScreen('envelope');
-  }
+  // Inicializa idioma (?lang=es|en|ru) y comprueba si este dispositivo ya confirmó antes
+  (function initApp() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.has('reset')) {
+      try {
+        localStorage.removeItem(RSVP_STORAGE_KEY);
+      } catch (_) {}
+      params.delete('reset');
+      const cleanUrl = window.location.pathname + (params.toString() ? `?${params}` : '');
+      window.history.replaceState({}, '', cleanUrl);
+    }
+
+    const saved = getSavedSubmission();
+    applyLanguage(resolveLanguage(saved?.lang));
+
+    if (!saved) return;
+
+    confirmedStatus.textContent = saved.attendance === 'si' ? t.statusConfirmed : t.statusNoted;
+    screens.envelope.classList.remove('is-active');
+    screens.envelope.hidden = true;
+    screens.thanks.hidden = false;
+    screens.thanks.classList.add('is-active');
+    currentScreen = 'thanks';
+    startCountdown();
+  })();
 
   // Interacción sobre: primer toque abre el sobre; segundo toque (o en la tira) pasa a detalles
   envelope.addEventListener('click', () => {
@@ -126,10 +380,9 @@
   btnMoreInfo.addEventListener('click', () => showScreen('details'));
   btnCoupleInfo.addEventListener('click', () => showScreen('details'));
   btnGoRsvp.addEventListener('click', () => showScreen('rsvp'));
-  btnBackHome.addEventListener('click', resetToStart);
 
   /**
-   * Renumera dinámicamente las tarjetas de acompañantes ("Acompañante 1", "Acompañante 2", ...)
+   * Renumera dinámicamente las tarjetas de acompañantes según el idioma activo
    */
   function renumberCompanions() {
     const companions = guestList.querySelectorAll('.guest-card[data-guest-role="companion"]');
@@ -137,8 +390,16 @@
       const number = index + 1;
       const title = card.querySelector('.guest-card__title');
       const removeBtn = card.querySelector('.guest-card__remove');
-      if (title) title.textContent = `Acompañante ${number}`;
-      if (removeBtn) removeBtn.setAttribute('aria-label', `Eliminar acompañante ${number}`);
+      const nameInput = card.querySelector('input[name="name"]');
+      const allergiesInput = card.querySelector('input[name="allergies"]');
+      if (title) title.textContent = t.companionTitle(number);
+      if (removeBtn) {
+        const label = t.removeCompanionAria(number);
+        removeBtn.setAttribute('aria-label', label);
+        removeBtn.setAttribute('title', label);
+      }
+      if (nameInput) nameInput.setAttribute('placeholder', t.namePlaceholder);
+      if (allergiesInput) allergiesInput.setAttribute('placeholder', t.allergiesPlaceholder);
     });
   }
 
@@ -214,6 +475,7 @@
       subject: WEB3FORMS_CONFIG.subject,
       from_name: WEB3FORMS_CONFIG.fromName,
       botcheck: Boolean(botcheckInput?.checked),
+      Idioma: currentLang.toUpperCase(),
       Invitado_Principal: primary.name,
       Asistencia: attendanceLabel,
       Total_Personas: payload.guests.length,
@@ -222,6 +484,7 @@
       Acompanantes: companionsText,
       Datos_JSON: JSON.stringify({
         submittedAt: payload.submittedAt,
+        lang: currentLang,
         attendance: attendanceLabel,
         contact: payload.contact,
         totalPeople: payload.guests.length,
@@ -317,7 +580,7 @@
 
     if (!primaryNameInput || primaryNameInput.value.trim().length === 0) {
       primaryNameInput?.classList.add('is-invalid');
-      formError.textContent = 'Por favor, indica el nombre del invitado/a principal.';
+      formError.textContent = t.errorMissingName;
       primaryNameInput?.focus();
       return;
     }
@@ -337,18 +600,22 @@
       btnSubmitRsvp.classList.add('is-loading');
     }
     if (btnSubmitLabel) {
-      btnSubmitLabel.textContent = 'Enviando…';
+      btnSubmitLabel.textContent = t.submittingRsvp;
     }
 
     try {
       await submitRSVP(payload);
 
-      // Ajusta la etiqueta del parche final según si confirmó o marcó "Tal vez"
-      confirmedStatus.textContent = primaryAttendance === 'si' ? 'Confirmado' : '¡Anotado!';
+      // Marca en localStorage que este dispositivo ya envió su confirmación
+      saveSubmissionState(primaryAttendance);
+
+      // Ajusta la etiqueta del parche final y arranca la cuenta atrás
+      confirmedStatus.textContent = primaryAttendance === 'si' ? t.statusConfirmed : t.statusNoted;
+      startCountdown();
       showScreen('thanks');
     } catch (error) {
       console.error('[Boda RSVP] Error de envío:', error);
-      formError.textContent = 'No pudimos enviar tu confirmación. Revisa tu conexión e inténtalo de nuevo.';
+      formError.textContent = t.errorNetwork;
     } finally {
       isSubmitting = false;
       if (btnSubmitRsvp) {
@@ -356,7 +623,7 @@
         btnSubmitRsvp.classList.remove('is-loading');
       }
       if (btnSubmitLabel) {
-        btnSubmitLabel.textContent = 'Enviar confirmación';
+        btnSubmitLabel.textContent = t.submitRsvp;
       }
     }
   });

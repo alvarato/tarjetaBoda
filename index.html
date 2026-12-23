@@ -35,7 +35,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Courgette&family=Lobster+Two:ital,wght@0,700;1,700&family=Nunito:wght@500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Courgette&family=Lobster&family=Lobster+Two:ital,wght@0,700;1,700&family=Nunito:wght@500;600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
@@ -221,15 +221,17 @@
                   x="130"
                   y="44"
                   text-anchor="middle"
-                  class="stitched-word stitched-word--body"
+                  class="stitched-word stitched-word--open stitched-word--body"
                   filter="url(#embroidered-relief)"
+                  data-i18n="openMe"
                 >¡Ábreme!</text>
                 <!-- Brillo fino de puntada central -->
                 <text
                   x="129.6"
                   y="43.4"
                   text-anchor="middle"
-                  class="stitched-word stitched-word--stitch"
+                  class="stitched-word stitched-word--open stitched-word--stitch"
+                  data-i18n="openMe"
                 >¡Ábreme!</text>
               </svg>
             </div>
@@ -452,24 +454,26 @@
             />
             <svg
               class="envelope__married-svg"
-              viewBox="0 0 300 62"
+              viewBox="0 0 320 62"
               role="img"
               aria-label="¡Nos casamos!"
             >
               <!-- Cuerpo principal en hilo burdeos oscuro del Sol de Mayo -->
               <text
-                x="150"
+                x="160"
                 y="44"
                 text-anchor="middle"
                 class="stitched-word stitched-word--married stitched-word--body"
                 filter="url(#embroidered-relief)"
+                data-i18n="weAreMarried"
               >¡Nos casamos!</text>
               <!-- Pespunte sutil central -->
               <text
-                x="149.6"
+                x="159.6"
                 y="43.4"
                 text-anchor="middle"
                 class="stitched-word stitched-word--married stitched-word--stitch"
+                data-i18n="weAreMarried"
               >¡Nos casamos!</text>
             </svg>
           </div>
@@ -477,7 +481,7 @@
 
         <!-- Pie visible tras abrir el sobre (Página 3) -->
         <div class="envelope-footer" id="envelope-footer" aria-hidden="true">
-          <button type="button" class="info-cta" id="btn-more-info">
+          <button type="button" class="info-cta" id="btn-more-info" data-i18n="moreInfoCta">
             Haz clic aquí para más información
           </button>
           <button type="button" class="couple-mini-btn" id="btn-couple-info" aria-label="Ver detalles de la boda">
@@ -511,9 +515,11 @@
         />
 
         <p class="details-message">
-          Con mucha ilusión os adelantamos nuestra boda. Más adelante os
-          enviaremos todos los detalles y el programa completo. ¡Apuntad la
-          fecha!
+          <span data-i18n="detailsMessage">
+            Con mucha ilusión os adelantamos nuestra boda. Más adelante os
+            enviaremos todos los detalles y el programa completo. ¡Apuntad la
+            fecha!
+          </span>
           <svg class="inline-heart" aria-hidden="true"><use href="#icon-cross-heart" /></svg>
         </p>
 
@@ -521,19 +527,19 @@
 
         <div class="event-meta">
           <p class="event-meta__row">
-            <span class="event-meta__label">Fecha:</span>
+            <span class="event-meta__label" data-i18n="dateLabel">Fecha:</span>
             <span class="event-meta__value">11.09.2027</span>
           </p>
           <p class="event-meta__row event-meta__row--place">
-            <span class="event-meta__label">Lugar:</span>
-            <span class="event-meta__value">
+            <span class="event-meta__label" data-i18n="venueLabel">Lugar:</span>
+            <span class="event-meta__value" data-i18n="venueAddress">
               La Masoveria del Bosc, Finca Bosc Nou, 43800 Valls, Provincia de Tarragona, España
             </span>
           </p>
         </div>
 
         <button type="button" class="btn-embroidered" id="btn-go-rsvp">
-          <span class="btn-embroidered__inner">Confirmar asistencia</span>
+          <span class="btn-embroidered__inner" data-i18n="rsvpCta">Confirmar asistencia</span>
         </button>
       </div>
     </section>
@@ -557,8 +563,8 @@
         />
 
         <header class="rsvp-header">
-          <h1 class="rsvp-title">Confirmar asistencia</h1>
-          <p class="rsvp-subtitle">Indica tu nombre, pareja o familia</p>
+          <h1 class="rsvp-title" data-i18n="rsvpTitle">Confirmar asistencia</h1>
+          <p class="rsvp-subtitle" data-i18n="rsvpSubtitle">Indica tu nombre, pareja o familia</p>
         </header>
 
         <form class="rsvp-form" id="rsvp-form" novalidate>
@@ -568,16 +574,17 @@
             <!-- Tarjeta 1: Invitado/a principal -->
             <fieldset class="guest-card" data-guest-role="primary">
               <div class="guest-card__header">
-                <legend class="guest-card__title">Invitado/a principal</legend>
+                <legend class="guest-card__title" data-i18n="primaryGuest">Invitado/a principal</legend>
               </div>
 
-              <label class="sr-only" for="guest-name-0">Nombre y apellido</label>
+              <label class="sr-only" for="guest-name-0" data-i18n="namePlaceholder">Nombre y apellido</label>
               <input
                 type="text"
                 id="guest-name-0"
                 name="name"
                 class="stitched-input"
                 placeholder="Nombre y apellido"
+                data-i18n-placeholder="namePlaceholder"
                 autocomplete="name"
                 required
               />
@@ -588,6 +595,7 @@
                   class="attendance-btn attendance-btn--yes is-selected"
                   data-value="si"
                   aria-pressed="true"
+                  data-i18n="attendYes"
                 >
                   Sí, vendré
                 </button>
@@ -596,34 +604,37 @@
                   class="attendance-btn attendance-btn--maybe"
                   data-value="tal_vez"
                   aria-pressed="false"
+                  data-i18n="attendMaybe"
                 >
                   Tal vez
                 </button>
               </div>
 
-              <label class="sr-only" for="guest-allergies-0">Alergias o restricciones</label>
+              <label class="sr-only" for="guest-allergies-0" data-i18n="allergiesPlaceholder">Alergias o restricciones</label>
               <input
                 type="text"
                 id="guest-allergies-0"
                 name="allergies"
                 class="stitched-input"
                 placeholder="Alergias o restricciones"
+                data-i18n-placeholder="allergiesPlaceholder"
               />
             </fieldset>
           </div>
 
-          <button type="button" class="btn-add-guest" id="btn-add-guest">
+          <button type="button" class="btn-add-guest" id="btn-add-guest" data-i18n="addGuest">
             + Añadir acompañante / familia
           </button>
 
           <div class="contact-field">
-            <label class="sr-only" for="guest-contact">Teléfono o email</label>
+            <label class="sr-only" for="guest-contact" data-i18n="contactPlaceholder">Teléfono o email</label>
             <input
               type="text"
               id="guest-contact"
               name="contact"
               class="stitched-input stitched-input--contact"
               placeholder="Teléfono o email"
+              data-i18n-placeholder="contactPlaceholder"
               autocomplete="email"
             />
           </div>
@@ -631,7 +642,7 @@
           <p class="form-error" id="form-error" role="alert" aria-live="polite"></p>
 
           <button type="submit" class="btn-embroidered btn-embroidered--submit" id="btn-submit-rsvp">
-            <span class="btn-embroidered__inner">Enviar confirmación</span>
+            <span class="btn-embroidered__inner" data-i18n="submitRsvp">Enviar confirmación</span>
           </button>
         </form>
       </div>
@@ -657,9 +668,9 @@
 
         <svg class="thanks-heart" aria-hidden="true"><use href="#icon-cross-heart" /></svg>
 
-        <h1 class="thanks-title">¡Gracias!</h1>
+        <h1 class="thanks-title" data-i18n="thanksTitle">¡Gracias!</h1>
 
-        <p class="thanks-message">
+        <p class="thanks-message" data-i18n="thanksMessage">
           ¡Gracias! Con mucha ilusión esperamos veros y compartir este momento
           tan especial.
         </p>
@@ -667,14 +678,32 @@
         <svg class="folk-divider folk-divider--thanks" aria-hidden="true"><use href="#icon-folk-divider" /></svg>
 
         <div class="confirmed-patch" id="confirmed-patch">
-          <p class="confirmed-patch__status" id="confirmed-status">Confirmado</p>
+          <p class="confirmed-patch__status" id="confirmed-status" data-i18n="statusConfirmed">Confirmado</p>
           <p class="confirmed-patch__date">11.09.2027</p>
           <p class="confirmed-patch__venue">La Masoveria del Bosc</p>
         </div>
 
-        <button type="button" class="btn-embroidered" id="btn-back-home">
-          <span class="btn-embroidered__inner">Volver al inicio</span>
-        </button>
+        <div class="countdown" id="wedding-countdown" aria-label="Cuenta atrás para la boda">
+          <p class="countdown__heading" data-i18n="countdownHeading">Faltan…</p>
+          <div class="countdown__grid" id="countdown-grid">
+            <div class="countdown__unit">
+              <span class="countdown__value" id="cd-days">000</span>
+              <span class="countdown__label" data-i18n="cdDays">Días</span>
+            </div>
+            <div class="countdown__unit">
+              <span class="countdown__value" id="cd-hours">00</span>
+              <span class="countdown__label" data-i18n="cdHours">Horas</span>
+            </div>
+            <div class="countdown__unit">
+              <span class="countdown__value" id="cd-minutes">00</span>
+              <span class="countdown__label" data-i18n="cdMinutes">Min</span>
+            </div>
+            <div class="countdown__unit">
+              <span class="countdown__value" id="cd-seconds">00</span>
+              <span class="countdown__label" data-i18n="cdSeconds">Seg</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
