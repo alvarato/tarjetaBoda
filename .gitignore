@@ -1,0 +1,7 @@
+# Archivos originales y maquetas pesadas (la web publicada solo usa assets/)
+img/
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+*.log

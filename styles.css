@@ -1,0 +1,1010 @@
+/* ==========================================================================
+   Invitación de Boda — 11.09.2027 — Mobile-First Embroidered Linen Theme
+   ========================================================================== */
+
+:root {
+  --linen-bg: #dbd3c3;
+  --linen-surface: rgba(240, 234, 222, 0.88);
+  --linen-input: rgba(244, 239, 229, 0.92);
+
+  --crimson: #7b1d23;
+  --crimson-dark: #5e1318;
+  --crimson-soft: rgba(123, 29, 35, 0.16);
+
+  --slate: #466080;
+  --slate-dark: #374c67;
+  --slate-btn-top: #587294;
+  --slate-btn-bot: #415775;
+
+  --olive: #68734d;
+  --olive-btn-top: #79835c;
+  --olive-btn-bot: #5f6846;
+
+  --gold: #c29542;
+  --ink-muted: #5a5248;
+
+  --font-display: 'Lobster Two', 'Courgette', cursive;
+  --font-script: 'Courgette', cursive;
+  --font-ui: 'Nunito', system-ui, -apple-system, sans-serif;
+
+  --shadow-soft: 0 8px 22px rgba(48, 28, 22, 0.18);
+  --shadow-envelope: 0 14px 28px rgba(42, 22, 20, 0.28), 0 4px 10px rgba(42, 22, 20, 0.18);
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: #c7beae;
+  color: var(--crimson);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+}
+
+.svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   Escenario móvil (100% pantalla en móvil, tarjeta vertical centrada en desktop)
+   ========================================================================== */
+.mobile-stage {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background-color: var(--linen-bg);
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 480px) {
+  body {
+    padding: 20px 0;
+    background: radial-gradient(circle at top, #d4cbb9 0%, #b4aa97 100%);
+  }
+
+  .mobile-stage {
+    min-height: min(860px, calc(100dvh - 40px));
+    border-radius: 18px;
+    box-shadow: 0 24px 60px rgba(38, 26, 20, 0.32);
+    overflow: hidden;
+  }
+}
+
+/* ==========================================================================
+   Tapiz de lino bordado en 3 segmentos (sin estirar los pájaros ni cortar bordes)
+   ========================================================================== */
+.tapestry-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.tapestry-top,
+.tapestry-bottom {
+  width: 100%;
+  flex: 0 0 auto;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+.tapestry-top {
+  aspect-ratio: 1080 / 528;
+  background-image: url('assets/fondo-top.jpg');
+}
+
+.tapestry-mid {
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 120px;
+  background-image: url('assets/fondo-mid.jpg');
+  background-size: 100% auto;
+  background-repeat: repeat-y;
+  background-position: top center;
+}
+
+.tapestry-bottom {
+  aspect-ratio: 1080 / 526;
+  background-image: url('assets/fondo-bottom.jpg');
+}
+
+/* ==========================================================================
+   Gestión de pantallas y transiciones
+   ========================================================================== */
+.screen {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.45s var(--ease-silk), transform 0.45s var(--ease-silk);
+}
+
+@media (min-width: 480px) {
+  .screen {
+    min-height: min(860px, calc(100dvh - 40px));
+  }
+}
+
+.screen[hidden] {
+  display: none;
+}
+
+.screen.is-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.screen-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  /* Márgenes seguros dentro del marco bordado y entre las parejas de pájaros */
+  padding: clamp(86px, 21vw, 108px) clamp(32px, 9.5vw, 46px) clamp(104px, 24vw, 126px);
+}
+
+/* ==========================================================================
+   PANTALLAS 1 y 2: SOBRE INTERACTIVO (Cerrado -> Abierto con tira de fotos)
+   ========================================================================== */
+.screen--envelope {
+  justify-content: center;
+  padding: clamp(72px, 18vw, 96px) clamp(26px, 7.5vw, 36px) clamp(58px, 14vw, 76px);
+}
+
+.envelope-stage {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* Cuando está cerrado, el sobre queda centrado exactamente en el centro vertical (Página 2) */
+  transform: translateY(76px);
+  transition: transform 0.9s var(--ease-silk);
+}
+
+.envelope-stage.is-open {
+  /* Al abrirse, encaja la solapa abierta + sello entre los pájaros superiores y la pareja entre los inferiores */
+  transform: translateY(88px);
+}
+
+.envelope {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 800 / 542;
+  cursor: pointer;
+  perspective: 1200px;
+  user-select: none;
+  outline: none;
+  filter: drop-shadow(0 14px 20px rgba(48, 25, 22, 0.28));
+  transition: transform 0.35s var(--ease-silk);
+}
+
+.envelope:focus-visible {
+  outline: 2px dashed var(--crimson);
+  outline-offset: 8px;
+}
+
+.envelope:not(.is-open):active {
+  transform: scale(0.985);
+}
+
+/* Capas de imagen reales del sobre */
+.envelope__layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.envelope__back-img {
+  z-index: 1;
+}
+
+/* Contenedor de giro 3D de la solapa superior (proporción exacta 457 / 542 = 84.32%) */
+.envelope__flap-pivot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 84.32%;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  z-index: 5;
+  transition: transform 0.88s var(--ease-silk), z-index 0s linear 0.35s;
+}
+
+.envelope.is-open .envelope__flap-pivot {
+  transform: rotateX(180deg);
+  z-index: 2;
+}
+
+.envelope__flap-front,
+.envelope__flap-inside {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.envelope__flap-front {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.envelope__flap-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.envelope__flap-img--closed {
+  filter: drop-shadow(0 5px 7px rgba(56, 16, 22, 0.34));
+}
+
+.envelope__open-svg {
+  position: absolute;
+  top: 9%;
+  left: 50%;
+  width: 66%;
+  max-width: 220px;
+  height: auto;
+  transform: translateX(-50%);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.stitched-word {
+  font-family: var(--font-script);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 40px;
+  letter-spacing: 0.015em;
+}
+
+.stitched-word--body {
+  fill: url(#wine-stitch-thread);
+  stroke: #2e0306;
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+}
+
+.stitched-word--stitch {
+  fill: none;
+  stroke: rgba(108, 22, 28, 0.42);
+  stroke-width: 0.85;
+  stroke-dasharray: 2.4 2.2;
+  stroke-linecap: round;
+}
+
+/* Cara interior (solapa real abierta) rotada para quedar derecha al abrirse */
+.envelope__flap-inside {
+  transform: rotateX(180deg);
+}
+
+/* Sello de lacre frontal en el pico de la solapa cerrada */
+.envelope__seal-wrap {
+  position: absolute;
+  top: 63%;
+  left: 50%;
+  width: 23.5%;
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.38s var(--ease-silk);
+}
+
+.envelope__seal {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 6px 10px rgba(45, 10, 14, 0.45));
+  animation: sealBreath 2.8s ease-in-out infinite;
+}
+
+@keyframes sealBreath {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 6px 10px rgba(45, 10, 14, 0.45));
+  }
+  50% {
+    transform: scale(1.045);
+    filter: drop-shadow(0 8px 14px rgba(105, 18, 24, 0.52));
+  }
+}
+
+.envelope.is-open .envelope__seal-wrap {
+  opacity: 0;
+  transform: translate(-50%, -95%) scale(0.75);
+}
+
+/* Recorte del bolsillo para que la tira de fotos salga realmente desde dentro */
+.envelope__pocket-clip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 225%;
+  overflow: hidden;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Tira impresa de cabina de fotomatón (papel fotográfico brillante con corte recto) */
+.photostrip {
+  position: absolute;
+  left: 50%;
+  bottom: 22.2%;
+  width: 31.4%;
+  padding: 5.5px 5.5px 11px;
+  background: linear-gradient(165deg, #fbf9f4 0%, #f5f1e8 55%, #ece5d8 100%);
+  border: 1px solid rgba(206, 196, 180, 0.9);
+  border-radius: 1px;
+  box-shadow:
+    3px 10px 20px rgba(34, 16, 14, 0.36),
+    0 2px 5px rgba(34, 16, 14, 0.22),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.75);
+  display: flex;
+  flex-direction: column;
+  gap: 4.5px;
+  opacity: 0;
+  transform: translate(-42%, 70%) rotate(6deg);
+  transition:
+    transform 0.95s var(--ease-silk) 0.35s,
+    opacity 0.35s ease 0.32s;
+  pointer-events: auto;
+  overflow: hidden;
+}
+
+/* Reflejo satinado de papel fotográfico brillante sobre toda la tira */
+.photostrip::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    122deg,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0.08) 28%,
+    rgba(255, 255, 255, 0) 48%,
+    rgba(255, 255, 255, 0.16) 76%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+  mix-blend-mode: soft-light;
+}
+
+.envelope.is-open .photostrip {
+  opacity: 1;
+  transform: translate(-38%, 0%) rotate(10deg);
+}
+
+.photostrip__frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 120 / 88;
+  background: #c7b59b;
+  overflow: hidden;
+  border-radius: 0;
+  box-shadow:
+    0 0 0 0.6px rgba(56, 40, 28, 0.22),
+    inset 0 1px 4px rgba(30, 18, 10, 0.22);
+}
+
+.photostrip__svg,
+.photostrip__frame img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* Parte frontal real del bolsillo del sobre (cubre la base de la tira de fotos) */
+.envelope__front {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.envelope__front-img {
+  z-index: 1;
+}
+
+.envelope__married-svg {
+  position: absolute;
+  left: 50%;
+  bottom: 11%;
+  z-index: 2;
+  width: 78%;
+  max-width: 268px;
+  height: auto;
+  overflow: visible;
+  transform: translate(-50%, 10px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.55s ease 0.55s, transform 0.65s var(--ease-silk) 0.55s;
+}
+
+.envelope.is-open .envelope__married-svg {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.stitched-word--married {
+  font-size: 38px;
+}
+
+/* Pie bajo el sobre abierto (Página 3) */
+.envelope-footer {
+  margin-top: clamp(18px, 5vw, 26px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 3vw, 16px);
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: opacity 0.55s ease 0.72s, transform 0.65s var(--ease-silk) 0.72s;
+}
+
+.envelope-stage.is-open .envelope-footer {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.info-cta {
+  background: none;
+  border: none;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-family: var(--font-script);
+  font-size: clamp(1.12rem, 4.8vw, 1.3rem);
+  color: var(--crimson);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  animation: gentlePulse 2.6s ease-in-out 1.4s infinite;
+}
+
+.info-cta:active {
+  transform: scale(0.97);
+}
+
+@keyframes gentlePulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.72;
+  }
+}
+
+.couple-mini-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+}
+
+.couple-mini {
+  width: clamp(86px, 24vw, 108px);
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 2px 3px rgba(50, 30, 20, 0.16));
+}
+
+/* ==========================================================================
+   PANTALLA 3: DETALLES DE LA BODA (Página 4)
+   ========================================================================== */
+.screen-content--details {
+  gap: clamp(14px, 4vw, 20px);
+  padding-top: clamp(92px, 23vw, 118px);
+}
+
+.couple-hero {
+  width: clamp(168px, 46vw, 208px);
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 3px 5px rgba(48, 28, 20, 0.15));
+}
+
+.details-message {
+  margin: 4px 0 0;
+  max-width: 310px;
+  font-family: var(--font-script);
+  font-size: clamp(1.08rem, 4.6vw, 1.24rem);
+  line-height: 1.5;
+  color: var(--crimson);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.inline-heart {
+  width: 1.05em;
+  height: 0.92em;
+  vertical-align: -0.1em;
+  margin-left: 3px;
+}
+
+.folk-divider {
+  width: clamp(104px, 30vw, 134px);
+  height: 22px;
+  display: block;
+  margin: 2px 0;
+}
+
+.event-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 300px;
+}
+
+.event-meta__row {
+  margin: 0;
+  font-family: var(--font-script);
+  font-size: clamp(1.05rem, 4.4vw, 1.2rem);
+  line-height: 1.42;
+}
+
+.event-meta__label {
+  color: var(--crimson);
+  margin-right: 4px;
+}
+
+.event-meta__value {
+  color: var(--slate);
+}
+
+/* ==========================================================================
+   BOTÓN BORDADO CON MARCO DOBLE Y ESQUINAS FOLCLÓRICAS (Páginas 4, 5 y 6)
+   ========================================================================== */
+.btn-embroidered {
+  position: relative;
+  margin-top: 8px;
+  padding: 5px;
+  border: 2px solid var(--crimson);
+  background: var(--linen-surface);
+  border-radius: 3px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(62, 26, 22, 0.15);
+  transition: transform 0.2s var(--ease-silk), box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+/* Muescas doradas bordadas en las 4 esquinas */
+.btn-embroidered::before,
+.btn-embroidered::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  pointer-events: none;
+}
+
+.btn-embroidered::before {
+  background:
+    linear-gradient(135deg, var(--gold) 50%, transparent 50%) top left / 10px 10px no-repeat,
+    linear-gradient(225deg, var(--gold) 50%, transparent 50%) top right / 10px 10px no-repeat,
+    linear-gradient(45deg, var(--gold) 50%, transparent 50%) bottom left / 10px 10px no-repeat,
+    linear-gradient(315deg, var(--gold) 50%, transparent 50%) bottom right / 10px 10px no-repeat;
+}
+
+.btn-embroidered__inner {
+  display: inline-block;
+  min-width: clamp(178px, 50vw, 214px);
+  padding: 10px 22px;
+  border: 1.5px dashed var(--gold);
+  font-family: var(--font-script);
+  font-size: clamp(1.12rem, 4.8vw, 1.28rem);
+  color: var(--crimson);
+  line-height: 1.2;
+}
+
+.btn-embroidered:hover {
+  background: #f5efe3;
+  box-shadow: 0 6px 16px rgba(62, 26, 22, 0.22);
+}
+
+.btn-embroidered:active {
+  transform: scale(0.97);
+}
+
+.btn-embroidered:disabled,
+.btn-embroidered.is-loading {
+  opacity: 0.72;
+  cursor: wait;
+  transform: none;
+}
+
+/* ==========================================================================
+   PANTALLA 4: FORMULARIO RSVP (Página 5)
+   ========================================================================== */
+.screen--rsvp {
+  justify-content: flex-start;
+}
+
+.screen-content--rsvp {
+  padding: clamp(74px, 19vw, 94px) clamp(40px, 12vw, 54px) clamp(106px, 25vw, 130px);
+  gap: 10px;
+}
+
+.couple-compact {
+  width: clamp(118px, 33vw, 146px);
+  height: auto;
+  display: block;
+}
+
+.rsvp-header {
+  margin-bottom: 4px;
+}
+
+.rsvp-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(1.65rem, 7vw, 2rem);
+  color: var(--crimson);
+  line-height: 1.15;
+}
+
+.rsvp-subtitle {
+  margin: 2px 0 0;
+  font-family: var(--font-script);
+  font-size: clamp(0.95rem, 4vw, 1.08rem);
+  color: var(--slate);
+}
+
+.rsvp-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.guest-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.guest-card {
+  width: 100%;
+  margin: 0;
+  padding: 11px 12px 12px;
+  border: 2px dashed var(--crimson);
+  border-radius: 6px;
+  background: var(--linen-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+  box-shadow: 0 2px 8px rgba(56, 36, 24, 0.08);
+}
+
+.guest-card--entering {
+  animation: cardSlideIn 0.32s var(--ease-silk) both;
+}
+
+@keyframes cardSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.guest-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.guest-card__title {
+  padding: 0;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--slate-dark);
+}
+
+.guest-card__remove {
+  width: 24px;
+  height: 24px;
+  border: 1px solid rgba(123, 29, 35, 0.3);
+  border-radius: 50%;
+  background: rgba(255, 252, 246, 0.7);
+  color: var(--crimson);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.guest-card__remove:active {
+  transform: scale(0.9);
+  background: rgba(123, 29, 35, 0.12);
+}
+
+.stitched-input {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1.5px solid #b5a68e;
+  border-radius: 5px;
+  background: var(--linen-input);
+  color: #362e27;
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  font-weight: 600;
+  outline: none;
+  box-shadow: inset 0 1px 3px rgba(68, 52, 36, 0.1);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.stitched-input::placeholder {
+  color: #7d7365;
+  font-weight: 500;
+}
+
+.stitched-input:focus {
+  border-color: var(--crimson);
+  background: #faf6ee;
+  box-shadow: 0 0 0 3px rgba(123, 29, 35, 0.13);
+}
+
+.stitched-input.is-invalid {
+  border-color: #b4222b;
+  box-shadow: 0 0 0 3px rgba(180, 34, 43, 0.18);
+  animation: gentleShake 0.32s ease;
+}
+
+@keyframes gentleShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+.attendance-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.attendance-btn {
+  position: relative;
+  padding: 8px 6px;
+  border-radius: 6px;
+  border: 1.5px solid transparent;
+  font-family: var(--font-ui);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #f9f6ef;
+  cursor: pointer;
+  letter-spacing: 0.01em;
+  opacity: 0.56;
+  transition: opacity 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+/* Costura interna punteada en los botones (igual que Página 5) */
+.attendance-btn::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 3.5px;
+  border: 1px dashed rgba(255, 252, 244, 0.45);
+  pointer-events: none;
+}
+
+.attendance-btn--yes {
+  background: linear-gradient(180deg, var(--olive-btn-top) 0%, var(--olive-btn-bot) 100%);
+  border-color: #4f573a;
+}
+
+.attendance-btn--maybe {
+  background: linear-gradient(180deg, var(--slate-btn-top) 0%, var(--slate-btn-bot) 100%);
+  border-color: #32445d;
+}
+
+.attendance-btn.is-selected {
+  opacity: 1;
+  box-shadow: 0 3px 8px rgba(34, 28, 22, 0.26);
+}
+
+.attendance-btn.is-selected::before {
+  content: '✓ ';
+  font-weight: 800;
+}
+
+.attendance-btn:active {
+  transform: scale(0.97);
+}
+
+.btn-add-guest {
+  padding: 8px 16px;
+  border: 1.8px dashed var(--slate);
+  border-radius: 6px;
+  background: rgba(242, 237, 226, 0.85);
+  color: var(--slate-dark);
+  font-family: var(--font-ui);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-add-guest:hover {
+  background: rgba(248, 244, 236, 0.96);
+}
+
+.btn-add-guest:active {
+  transform: scale(0.97);
+}
+
+.contact-field {
+  width: 100%;
+}
+
+.form-error {
+  margin: 0;
+  min-height: 1.1em;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #a81c24;
+  text-align: center;
+}
+
+.btn-embroidered--submit {
+  margin-top: 0;
+}
+
+/* ==========================================================================
+   PANTALLA 5: ¡GRACIAS! (Página 6)
+   ========================================================================== */
+.screen-content--thanks {
+  gap: clamp(12px, 3.6vw, 18px);
+  padding-top: clamp(86px, 21vw, 110px);
+}
+
+.couple-thanks {
+  width: clamp(134px, 38vw, 168px);
+  height: auto;
+  display: block;
+}
+
+.thanks-heart {
+  width: 34px;
+  height: 30px;
+  margin-top: -2px;
+  filter: drop-shadow(0 2px 3px rgba(82, 16, 20, 0.24));
+}
+
+.thanks-title {
+  margin: -4px 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(2.15rem, 9.5vw, 2.7rem);
+  color: var(--crimson);
+  line-height: 1.1;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.thanks-message {
+  margin: 0;
+  max-width: 295px;
+  font-family: var(--font-script);
+  font-size: clamp(1.04rem, 4.4vw, 1.18rem);
+  line-height: 1.48;
+  color: var(--crimson);
+}
+
+.folk-divider--thanks {
+  margin: 0;
+}
+
+.confirmed-patch {
+  width: 100%;
+  max-width: 266px;
+  padding: 14px 18px;
+  background: #ece5d7;
+  border-radius: 3px;
+  box-shadow:
+    0 6px 16px rgba(48, 32, 22, 0.18),
+    inset 0 0 0 6px #ece5d7,
+    inset 0 0 0 8px transparent;
+  position: relative;
+}
+
+.confirmed-patch::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1.8px dashed var(--crimson);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.confirmed-patch__status {
+  margin: 0 0 4px;
+  font-family: var(--font-script);
+  font-size: clamp(1.42rem, 6vw, 1.7rem);
+  color: var(--olive);
+  line-height: 1.2;
+}
+
+.confirmed-patch__date,
+.confirmed-patch__venue {
+  margin: 0;
+  font-family: var(--font-script);
+  font-size: clamp(1.05rem, 4.4vw, 1.2rem);
+  color: var(--slate);
+  line-height: 1.38;
+}
+
+/* ==========================================================================
+   Accesibilidad: movimiento reducido
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
