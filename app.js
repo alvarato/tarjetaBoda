@@ -12,7 +12,7 @@
    */
   const WEB3FORMS_CONFIG = {
     endpoint: 'https://api.web3forms.com/submit',
-    accessKey: 'PEGA_AQUI_TU_ACCESS_KEY',
+    accessKey: 'b6a05bfe-c57c-45f2-a502-2267672b591b',
     subject: '[BODA 2027 RSVP] Confirmación de asistencia',
     fromName: 'Invitación Boda 11.09.2027',
   };
