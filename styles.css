@@ -288,40 +288,20 @@ body {
   filter: drop-shadow(0 5px 7px rgba(56, 16, 22, 0.34));
 }
 
-.envelope__open-svg {
+.envelope__open-text {
   position: absolute;
-  top: 9%;
+  top: 13%;
   left: 50%;
-  width: 66%;
-  max-width: 220px;
-  height: auto;
   transform: translateX(-50%);
-  overflow: visible;
-  pointer-events: none;
-}
-
-.stitched-word {
-  font-family: var(--font-script);
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
   font-style: italic;
-  font-weight: 400;
-  font-size: 40px;
-  letter-spacing: 0.015em;
-}
-
-.stitched-word--body {
-  fill: url(#wine-stitch-thread);
-  stroke: #2e0306;
-  stroke-width: 0.9;
-  stroke-linejoin: round;
-  paint-order: stroke fill;
-}
-
-.stitched-word--stitch {
-  fill: none;
-  stroke: rgba(108, 22, 28, 0.42);
-  stroke-width: 0.85;
-  stroke-dasharray: 2.4 2.2;
-  stroke-linecap: round;
+  font-weight: 600;
+  font-size: clamp(1.72rem, 7.2vw, 2.05rem);
+  color: #46070c;
+  text-shadow: 0 1.5px 2px rgba(34, 2, 4, 0.34);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 /* Cara interior (solapa real abierta) rotada para quedar derecha al abrirse */
@@ -457,28 +437,29 @@ body {
   z-index: 1;
 }
 
-.envelope__married-svg {
+.envelope__married-text {
   position: absolute;
   left: 50%;
-  bottom: 11%;
+  bottom: 16%;
   z-index: 2;
-  width: 78%;
-  max-width: 268px;
-  height: auto;
-  overflow: visible;
+  margin: 0;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.68rem, 7vw, 2rem);
+  color: #46070c;
+  text-shadow: 0 1.5px 2px rgba(34, 2, 4, 0.34);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
   transform: translate(-50%, 10px);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.55s ease 0.55s, transform 0.65s var(--ease-silk) 0.55s;
 }
 
-.envelope.is-open .envelope__married-svg {
+.envelope.is-open .envelope__married-text {
   opacity: 1;
   transform: translate(-50%, 0);
-}
-
-.stitched-word--married {
-  font-size: 38px;
 }
 
 /* Pie bajo el sobre abierto (Página 3) */
@@ -1067,20 +1048,6 @@ html[lang="ru"] {
   --font-script: 'Caveat', 'Nunito', cursive;
 }
 
-html[lang="ru"] .stitched-word {
-  font-family: 'Caveat', cursive;
-  font-style: normal;
-  font-weight: 700;
-}
-
-html[lang="ru"] .stitched-word--open {
-  font-size: 38px;
-}
-
-html[lang="ru"] .stitched-word--married {
-  font-size: 42px;
-}
-
 html[lang="ru"] .details-message,
 html[lang="ru"] .thanks-message,
 html[lang="ru"] .event-meta__row,
@@ -1105,8 +1072,8 @@ html[lang="ru"] .thanks-title {
   font-weight: 400;
 }
 
-html[lang="en"] .stitched-word--married {
-  font-size: 30px;
+html[lang="en"] .envelope__married-text {
+  font-size: clamp(1.32rem, 5.6vw, 1.62rem);
 }
 
 /* ==========================================================================

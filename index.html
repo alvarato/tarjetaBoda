@@ -35,7 +35,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Courgette&family=Lobster&family=Lobster+Two:ital,wght@0,700;1,700&family=Nunito:wght@500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Courgette&family=Lobster&family=Lobster+Two:ital,wght@0,700;1,700&family=Nunito:wght@500;600;700&family=Playfair+Display:ital,wght@1,600;1,700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
@@ -52,24 +52,6 @@
           <feFuncA type="linear" slope="0.09" />
         </feComponentTransfer>
         <feBlend mode="multiply" in="SourceGraphic" in2="softNoise" />
-      </filter>
-
-      <!-- Hilo burdeos profundo igual al lacre del Sol de Mayo -->
-      <pattern
-        id="wine-stitch-thread"
-        width="4.2"
-        height="4.2"
-        patternUnits="userSpaceOnUse"
-        patternTransform="rotate(44)"
-      >
-        <rect width="4.2" height="4.2" fill="#46070c" />
-        <rect x="0" y="0" width="1.4" height="4.2" fill="#5c1015" />
-        <rect x="3.0" y="0" width="1.2" height="4.2" fill="#2b0305" />
-      </pattern>
-
-      <!-- Sombra limpia y relieve del hilo oscuro sobre el papel rosa -->
-      <filter id="embroidered-relief" x="-10%" y="-18%" width="120%" height="145%">
-        <feDropShadow dx="0.6" dy="1.8" stdDeviation="1.2" flood-color="#220204" flood-opacity="0.7" />
       </filter>
 
       <!-- Símbolo: Corazón bordado en punto de cruz -->
@@ -210,30 +192,7 @@
                 aria-hidden="true"
                 draggable="false"
               />
-              <svg
-                class="envelope__open-svg"
-                viewBox="0 0 260 62"
-                role="img"
-                aria-label="¡Ábreme!"
-              >
-                <!-- Cuerpo principal en hilo burdeos oscuro satinado con relieve limpio -->
-                <text
-                  x="130"
-                  y="44"
-                  text-anchor="middle"
-                  class="stitched-word stitched-word--open stitched-word--body"
-                  filter="url(#embroidered-relief)"
-                  data-i18n="openMe"
-                >¡Ábreme!</text>
-                <!-- Brillo fino de puntada central -->
-                <text
-                  x="129.6"
-                  y="43.4"
-                  text-anchor="middle"
-                  class="stitched-word stitched-word--open stitched-word--stitch"
-                  data-i18n="openMe"
-                >¡Ábreme!</text>
-              </svg>
+              <span class="envelope__open-text" data-i18n="openMe">¡Ábreme!</span>
             </div>
 
             <!-- Cara interna de la solapa abierta real (forro bordado + sello asomando) -->
@@ -452,30 +411,7 @@
               class="envelope__layer envelope__front-img"
               draggable="false"
             />
-            <svg
-              class="envelope__married-svg"
-              viewBox="0 0 320 62"
-              role="img"
-              aria-label="¡Nos casamos!"
-            >
-              <!-- Cuerpo principal en hilo burdeos oscuro del Sol de Mayo -->
-              <text
-                x="160"
-                y="44"
-                text-anchor="middle"
-                class="stitched-word stitched-word--married stitched-word--body"
-                filter="url(#embroidered-relief)"
-                data-i18n="weAreMarried"
-              >¡Nos casamos!</text>
-              <!-- Pespunte sutil central -->
-              <text
-                x="159.6"
-                y="43.4"
-                text-anchor="middle"
-                class="stitched-word stitched-word--married stitched-word--stitch"
-                data-i18n="weAreMarried"
-              >¡Nos casamos!</text>
-            </svg>
+            <p class="envelope__married-text" data-i18n="weAreMarried">¡Nos casamos!</p>
           </div>
         </div>
 

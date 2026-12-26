@@ -248,10 +248,6 @@
     });
 
     envelope.setAttribute('aria-label', isEnvelopeOpen ? t.envelopeAriaOpen : t.envelopeAriaClosed);
-
-    // Sincroniza etiquetas de SVG accesibles
-    document.querySelector('.envelope__open-svg')?.setAttribute('aria-label', t.openMe);
-    document.querySelector('.envelope__married-svg')?.setAttribute('aria-label', t.weAreMarried);
   }
 
   /**
