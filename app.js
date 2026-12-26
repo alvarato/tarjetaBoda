@@ -30,7 +30,7 @@
       weAreMarried: '¡Nos casamos!',
       envelopeAriaClosed: 'Abrir sobre de invitación',
       envelopeAriaOpen: 'Sobre abierto, pulsa para ver más información',
-      galleryOpenAria: 'Ver las 8 fotos en grande',
+      galleryOpenAria: 'Ver las 16 fotos en grande',
       galleryCloseAria: 'Cerrar galería',
       galleryPrevAria: 'Foto anterior',
       galleryNextAria: 'Foto siguiente',
@@ -73,7 +73,7 @@
       weAreMarried: "We're getting married!",
       envelopeAriaClosed: 'Open wedding invitation envelope',
       envelopeAriaOpen: 'Envelope opened, tap for more details',
-      galleryOpenAria: 'View all 8 photos',
+      galleryOpenAria: 'View all 16 photos',
       galleryCloseAria: 'Close gallery',
       galleryPrevAria: 'Previous photo',
       galleryNextAria: 'Next photo',
@@ -116,7 +116,7 @@
       weAreMarried: 'Мы женимся!',
       envelopeAriaClosed: 'Открыть конверт с приглашением',
       envelopeAriaOpen: 'Конверт открыт, нажмите, чтобы узнать подробности',
-      galleryOpenAria: 'Смотреть все 8 фотографий',
+      galleryOpenAria: 'Смотреть все 16 фотографий',
       galleryCloseAria: 'Закрыть галерею',
       galleryPrevAria: 'Предыдущее фото',
       galleryNextAria: 'Следующее фото',
@@ -197,17 +197,18 @@
   const cdMinutes = document.getElementById('cd-minutes');
   const cdSeconds = document.getElementById('cd-seconds');
 
-  // Galería completa de las 8 fotos (4 del grupo A + 4 del grupo B en la tira)
-  const GALLERY_PHOTOS = [
-    'assets/fotos/full-nieve.webp',
-    'assets/fotos/full-feria.webp',
-    'assets/fotos/full-jump.webp',
-    'assets/fotos/full-thun.webp',
-    'assets/fotos/full-lago.webp',
-    'assets/fotos/full-rio.webp',
-    'assets/fotos/full-shon.webp',
-    'assets/fotos/full-eclipse.webp',
-  ];
+  // Galería completa de las 16 fotos numeradas (4 bloques de 4 fotos en la tira)
+  const TOTAL_PHOTOS = 16;
+  const STRIP_SLOTS = 4;
+  const TOTAL_STRIP_SETS = TOTAL_PHOTOS / STRIP_SLOTS;
+  const STRIP_THUMBS = Array.from(
+    { length: TOTAL_PHOTOS },
+    (_, i) => `assets/fotos/thumb-${i + 1}.webp`
+  );
+  const GALLERY_PHOTOS = Array.from(
+    { length: TOTAL_PHOTOS },
+    (_, i) => `assets/fotos/full-${i + 1}.webp`
+  );
 
   const lightbox = document.getElementById('photo-lightbox');
   const lightboxBackdrop = document.getElementById('lightbox-backdrop');
@@ -221,8 +222,10 @@
   let isEnvelopeOpen = false;
   let isSubmitting = false;
   let countdownTimerId = null;
-  let stripShowingSetB = false;
+  let currentSetIndex = 0;
+  let activeStripLayer = 'a';
   let stripRotationTimerId = null;
+  let isTransitioningStrip = false;
   let lightboxIndex = 0;
   let touchStartX = null;
 
@@ -291,25 +294,67 @@
   }
 
   /**
-   * Alterna suavemente entre el primer grupo de 4 fotos y el segundo grupo de 4 fotos en la tira
+   * Precarga las 4 miniaturas de un bloque en segundo plano para evitar parpadeos
    */
-  function togglePhotostripSet() {
-    if (!isEnvelopeOpen || (lightbox && !lightbox.hidden) || currentScreen !== 'envelope') return;
-    stripShowingSetB = !stripShowingSetB;
-    const frames = photostrip.querySelectorAll('.photostrip__frame');
-    frames.forEach((frame, idx) => {
-      window.setTimeout(() => {
-        const imgA = frame.querySelector('.photostrip__img--a');
-        const imgB = frame.querySelector('.photostrip__img--b');
-        imgA?.classList.toggle('is-visible', !stripShowingSetB);
-        imgB?.classList.toggle('is-visible', stripShowingSetB);
-      }, idx * 140);
+  function preloadStripSet(setIndex) {
+    const start = setIndex * STRIP_SLOTS;
+    for (let i = 0; i < STRIP_SLOTS; i++) {
+      const img = new Image();
+      img.src = STRIP_THUMBS[start + i];
+    }
+  }
+
+  /**
+   * Rota suavemente entre los 4 bloques de fotos (1–4, 5–8, 9–12, 13–16) en la tira
+   */
+  function advancePhotostripSet() {
+    if (!isEnvelopeOpen || isTransitioningStrip || (lightbox && !lightbox.hidden) || currentScreen !== 'envelope') {
+      return;
+    }
+    isTransitioningStrip = true;
+
+    const nextSetIndex = (currentSetIndex + 1) % TOTAL_STRIP_SETS;
+    const nextLayer = activeStripLayer === 'a' ? 'b' : 'a';
+    const currentLayer = activeStripLayer;
+    const frames = Array.from(photostrip.querySelectorAll('.photostrip__frame'));
+
+    const loadPromises = frames.map((frame, slot) => {
+      const photoIndex = nextSetIndex * STRIP_SLOTS + slot;
+      const targetImg = frame.querySelector(`.photostrip__img--${nextLayer}`);
+      if (!targetImg) return Promise.resolve();
+      const nextSrc = STRIP_THUMBS[photoIndex];
+      targetImg.alt = `Foto ${photoIndex + 1}`;
+      if (targetImg.getAttribute('src') !== nextSrc) {
+        targetImg.src = nextSrc;
+      }
+      if (targetImg.complete) return Promise.resolve();
+      return new Promise((resolve) => {
+        targetImg.addEventListener('load', resolve, { once: true });
+        targetImg.addEventListener('error', resolve, { once: true });
+      });
+    });
+
+    Promise.all(loadPromises).then(() => {
+      frames.forEach((frame, slot) => {
+        window.setTimeout(() => {
+          frame.querySelector(`.photostrip__img--${currentLayer}`)?.classList.remove('is-visible');
+          frame.querySelector(`.photostrip__img--${nextLayer}`)?.classList.add('is-visible');
+        }, slot * 140);
+      });
+
+      currentSetIndex = nextSetIndex;
+      activeStripLayer = nextLayer;
+      isTransitioningStrip = false;
+
+      // Precarga el siguiente bloque para que la próxima transición sea instantánea
+      preloadStripSet((nextSetIndex + 1) % TOTAL_STRIP_SETS);
     });
   }
 
   function startPhotostripRotation() {
     if (stripRotationTimerId) return;
-    stripRotationTimerId = window.setInterval(togglePhotostripSet, 4400);
+    preloadStripSet(1);
+    stripRotationTimerId = window.setInterval(advancePhotostripSet, 4200);
   }
 
   function renderLightboxPhoto() {
@@ -464,7 +509,7 @@
     event.stopPropagation();
     const frame = event.target.closest('.photostrip__frame');
     const slot = frame ? Number(frame.dataset.slot) || 0 : 0;
-    const startIndex = (stripShowingSetB ? 4 : 0) + slot;
+    const startIndex = currentSetIndex * STRIP_SLOTS + slot;
     openLightbox(startIndex);
   });
 
@@ -473,7 +518,7 @@
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
       event.stopPropagation();
-      openLightbox(stripShowingSetB ? 4 : 0);
+      openLightbox(currentSetIndex * STRIP_SLOTS);
     }
   });
 

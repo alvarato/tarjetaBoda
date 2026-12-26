@@ -217,24 +217,24 @@
             />
           </div>
 
-          <!-- Tira de fotos estilo fotomatón impreso (8 fotos reales en rotación + visor al tocar) -->
+          <!-- Tira de fotos estilo fotomatón impreso (16 fotos reales en rotación + visor al tocar) -->
           <div class="envelope__pocket-clip">
             <div
               class="photostrip"
               id="photostrip"
               role="button"
               tabindex="0"
-              aria-label="Ver galería de fotos"
+              aria-label="Ver las 16 fotos en grande"
             >
               <div class="photostrip__frame" data-slot="0">
                 <img
-                  src="assets/fotos/thumb-nieve.webp"
+                  src="assets/fotos/thumb-1.webp"
                   alt="Foto 1"
                   class="photostrip__img photostrip__img--a is-visible"
                   draggable="false"
                 />
                 <img
-                  src="assets/fotos/thumb-lago.webp"
+                  src="assets/fotos/thumb-5.webp"
                   alt="Foto 5"
                   class="photostrip__img photostrip__img--b"
                   loading="lazy"
@@ -243,13 +243,13 @@
               </div>
               <div class="photostrip__frame" data-slot="1">
                 <img
-                  src="assets/fotos/thumb-feria.webp"
+                  src="assets/fotos/thumb-2.webp"
                   alt="Foto 2"
                   class="photostrip__img photostrip__img--a is-visible"
                   draggable="false"
                 />
                 <img
-                  src="assets/fotos/thumb-rio.webp"
+                  src="assets/fotos/thumb-6.webp"
                   alt="Foto 6"
                   class="photostrip__img photostrip__img--b"
                   loading="lazy"
@@ -258,13 +258,13 @@
               </div>
               <div class="photostrip__frame" data-slot="2">
                 <img
-                  src="assets/fotos/thumb-jump.webp"
+                  src="assets/fotos/thumb-3.webp"
                   alt="Foto 3"
                   class="photostrip__img photostrip__img--a is-visible"
                   draggable="false"
                 />
                 <img
-                  src="assets/fotos/thumb-shon.webp"
+                  src="assets/fotos/thumb-7.webp"
                   alt="Foto 7"
                   class="photostrip__img photostrip__img--b"
                   loading="lazy"
@@ -273,13 +273,13 @@
               </div>
               <div class="photostrip__frame" data-slot="3">
                 <img
-                  src="assets/fotos/thumb-thun.webp"
+                  src="assets/fotos/thumb-4.webp"
                   alt="Foto 4"
                   class="photostrip__img photostrip__img--a is-visible"
                   draggable="false"
                 />
                 <img
-                  src="assets/fotos/thumb-eclipse.webp"
+                  src="assets/fotos/thumb-8.webp"
                   alt="Foto 8"
                   class="photostrip__img photostrip__img--b"
                   loading="lazy"
@@ -530,7 +530,7 @@
     </section>
   </main>
 
-  <!-- Visor de galería completa (8 fotos al pulsar la tira de fotomatón) -->
+  <!-- Visor de galería completa (16 fotos al pulsar la tira de fotomatón) -->
   <div class="lightbox" id="photo-lightbox" role="dialog" aria-modal="true" aria-label="Galería de fotos" hidden>
     <div class="lightbox__backdrop" id="lightbox-backdrop"></div>
     <div class="lightbox__content">
@@ -539,7 +539,7 @@
         <img src="" alt="" class="lightbox__img" id="lightbox-img" draggable="false" />
         <div class="lightbox__controls">
           <button type="button" class="lightbox__nav" id="lightbox-prev" aria-label="Foto anterior">‹</button>
-          <span class="lightbox__counter" id="lightbox-counter">1 / 8</span>
+          <span class="lightbox__counter" id="lightbox-counter">1 / 16</span>
           <button type="button" class="lightbox__nav" id="lightbox-next" aria-label="Foto siguiente">›</button>
         </div>
       </div>
