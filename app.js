@@ -30,6 +30,10 @@
       weAreMarried: '¡Nos casamos!',
       envelopeAriaClosed: 'Abrir sobre de invitación',
       envelopeAriaOpen: 'Sobre abierto, pulsa para ver más información',
+      galleryOpenAria: 'Ver las 8 fotos en grande',
+      galleryCloseAria: 'Cerrar galería',
+      galleryPrevAria: 'Foto anterior',
+      galleryNextAria: 'Foto siguiente',
       moreInfoCta: 'Haz clic aquí para más información',
       detailsMessage:
         'Con mucha ilusión os adelantamos nuestra boda. Más adelante os enviaremos todos los detalles y el programa completo. ¡Apuntad la fecha!',
@@ -69,6 +73,10 @@
       weAreMarried: "We're getting married!",
       envelopeAriaClosed: 'Open wedding invitation envelope',
       envelopeAriaOpen: 'Envelope opened, tap for more details',
+      galleryOpenAria: 'View all 8 photos',
+      galleryCloseAria: 'Close gallery',
+      galleryPrevAria: 'Previous photo',
+      galleryNextAria: 'Next photo',
       moreInfoCta: 'Tap here for more information',
       detailsMessage:
         'We are so excited to share the news of our wedding with you. We will send all the details and the full schedule later on. Save the date!',
@@ -108,6 +116,10 @@
       weAreMarried: 'Мы женимся!',
       envelopeAriaClosed: 'Открыть конверт с приглашением',
       envelopeAriaOpen: 'Конверт открыт, нажмите, чтобы узнать подробности',
+      galleryOpenAria: 'Смотреть все 8 фотографий',
+      galleryCloseAria: 'Закрыть галерею',
+      galleryPrevAria: 'Предыдущее фото',
+      galleryNextAria: 'Следующее фото',
       moreInfoCta: 'Нажмите здесь, чтобы узнать подробности',
       detailsMessage:
         'С огромной радостью сообщаем вам о нашей свадьбе. Позже мы пришлём все подробности и полную программу дня. Сохраните эту дату!',
@@ -185,10 +197,34 @@
   const cdMinutes = document.getElementById('cd-minutes');
   const cdSeconds = document.getElementById('cd-seconds');
 
+  // Galería completa de las 8 fotos (4 del grupo A + 4 del grupo B en la tira)
+  const GALLERY_PHOTOS = [
+    'assets/fotos/full-nieve.webp',
+    'assets/fotos/full-feria.webp',
+    'assets/fotos/full-jump.webp',
+    'assets/fotos/full-thun.webp',
+    'assets/fotos/full-lago.webp',
+    'assets/fotos/full-rio.webp',
+    'assets/fotos/full-shon.webp',
+    'assets/fotos/full-eclipse.webp',
+  ];
+
+  const lightbox = document.getElementById('photo-lightbox');
+  const lightboxBackdrop = document.getElementById('lightbox-backdrop');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxCounter = document.getElementById('lightbox-counter');
+  const lightboxClose = document.getElementById('lightbox-close');
+  const lightboxPrev = document.getElementById('lightbox-prev');
+  const lightboxNext = document.getElementById('lightbox-next');
+
   let currentScreen = 'envelope';
   let isEnvelopeOpen = false;
   let isSubmitting = false;
   let countdownTimerId = null;
+  let stripShowingSetB = false;
+  let stripRotationTimerId = null;
+  let lightboxIndex = 0;
+  let touchStartX = null;
 
   /**
    * Lee el estado guardado de si este dispositivo ya confirmó asistencia
@@ -248,6 +284,61 @@
     });
 
     envelope.setAttribute('aria-label', isEnvelopeOpen ? t.envelopeAriaOpen : t.envelopeAriaClosed);
+    photostrip?.setAttribute('aria-label', t.galleryOpenAria);
+    lightboxClose?.setAttribute('aria-label', t.galleryCloseAria);
+    lightboxPrev?.setAttribute('aria-label', t.galleryPrevAria);
+    lightboxNext?.setAttribute('aria-label', t.galleryNextAria);
+  }
+
+  /**
+   * Alterna suavemente entre el primer grupo de 4 fotos y el segundo grupo de 4 fotos en la tira
+   */
+  function togglePhotostripSet() {
+    if (!isEnvelopeOpen || (lightbox && !lightbox.hidden) || currentScreen !== 'envelope') return;
+    stripShowingSetB = !stripShowingSetB;
+    const frames = photostrip.querySelectorAll('.photostrip__frame');
+    frames.forEach((frame, idx) => {
+      window.setTimeout(() => {
+        const imgA = frame.querySelector('.photostrip__img--a');
+        const imgB = frame.querySelector('.photostrip__img--b');
+        imgA?.classList.toggle('is-visible', !stripShowingSetB);
+        imgB?.classList.toggle('is-visible', stripShowingSetB);
+      }, idx * 140);
+    });
+  }
+
+  function startPhotostripRotation() {
+    if (stripRotationTimerId) return;
+    stripRotationTimerId = window.setInterval(togglePhotostripSet, 4400);
+  }
+
+  function renderLightboxPhoto() {
+    if (!lightboxImg || !lightboxCounter) return;
+    lightboxImg.src = GALLERY_PHOTOS[lightboxIndex];
+    lightboxImg.alt = `${lightboxIndex + 1} / ${GALLERY_PHOTOS.length}`;
+    lightboxCounter.textContent = `${lightboxIndex + 1} / ${GALLERY_PHOTOS.length}`;
+  }
+
+  function openLightbox(index) {
+    if (!lightbox) return;
+    lightboxIndex = ((index % GALLERY_PHOTOS.length) + GALLERY_PHOTOS.length) % GALLERY_PHOTOS.length;
+    renderLightboxPhoto();
+    lightbox.hidden = false;
+    void lightbox.offsetWidth;
+    lightbox.classList.add('is-open');
+  }
+
+  function closeLightbox() {
+    if (!lightbox || lightbox.hidden) return;
+    lightbox.classList.remove('is-open');
+    window.setTimeout(() => {
+      lightbox.hidden = true;
+    }, 260);
+  }
+
+  function stepLightbox(delta) {
+    lightboxIndex = (lightboxIndex + delta + GALLERY_PHOTOS.length) % GALLERY_PHOTOS.length;
+    renderLightboxPhoto();
   }
 
   /**
@@ -319,6 +410,7 @@
     envelope.setAttribute('aria-expanded', 'true');
     envelope.setAttribute('aria-label', t.envelopeAriaOpen);
     envelopeFooter.setAttribute('aria-hidden', 'false');
+    startPhotostripRotation();
   }
 
   // Inicializa idioma (?lang=es|en|ru) y comprueba si este dispositivo ya confirmó antes
@@ -370,7 +462,44 @@
   photostrip.addEventListener('click', (event) => {
     if (!isEnvelopeOpen) return;
     event.stopPropagation();
-    showScreen('details');
+    const frame = event.target.closest('.photostrip__frame');
+    const slot = frame ? Number(frame.dataset.slot) || 0 : 0;
+    const startIndex = (stripShowingSetB ? 4 : 0) + slot;
+    openLightbox(startIndex);
+  });
+
+  photostrip.addEventListener('keydown', (event) => {
+    if (!isEnvelopeOpen) return;
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      event.stopPropagation();
+      openLightbox(stripShowingSetB ? 4 : 0);
+    }
+  });
+
+  lightboxClose?.addEventListener('click', closeLightbox);
+  lightboxBackdrop?.addEventListener('click', closeLightbox);
+  lightboxPrev?.addEventListener('click', () => stepLightbox(-1));
+  lightboxNext?.addEventListener('click', () => stepLightbox(1));
+
+  lightbox?.addEventListener('touchstart', (event) => {
+    touchStartX = event.changedTouches[0]?.clientX ?? null;
+  }, { passive: true });
+
+  lightbox?.addEventListener('touchend', (event) => {
+    if (touchStartX === null) return;
+    const deltaX = (event.changedTouches[0]?.clientX ?? touchStartX) - touchStartX;
+    touchStartX = null;
+    if (Math.abs(deltaX) > 40) {
+      stepLightbox(deltaX < 0 ? 1 : -1);
+    }
+  }, { passive: true });
+
+  document.addEventListener('keydown', (event) => {
+    if (!lightbox || lightbox.hidden) return;
+    if (event.key === 'Escape') closeLightbox();
+    else if (event.key === 'ArrowLeft') stepLightbox(-1);
+    else if (event.key === 'ArrowRight') stepLightbox(1);
   });
 
   btnMoreInfo.addEventListener('click', () => showScreen('details'));

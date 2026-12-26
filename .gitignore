@@ -1,5 +1,6 @@
-# Archivos originales y maquetas pesadas (la web publicada solo usa assets/)
-img/
+# Archivos originales y maquetas pesadas en la raíz (la web publicada solo usa assets/)
+/img/
+/fotos/
 
 # Sistema y editores
 .DS_Store

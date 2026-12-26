@@ -417,12 +417,20 @@ body {
     inset 0 1px 4px rgba(30, 18, 10, 0.22);
 }
 
-.photostrip__svg,
-.photostrip__frame img {
+.photostrip__img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   display: block;
   object-fit: cover;
+  filter: contrast(1.03) saturate(0.95) sepia(0.06);
+  opacity: 0;
+  transition: opacity 0.85s ease;
+}
+
+.photostrip__img.is-visible {
+  opacity: 1;
 }
 
 /* Parte frontal real del bolsillo del sobre (cubre la base de la tira de fotos) */
@@ -1074,6 +1082,124 @@ html[lang="ru"] .thanks-title {
 
 html[lang="en"] .envelope__married-text {
   font-size: clamp(1.32rem, 5.6vw, 1.62rem);
+}
+
+/* ==========================================================================
+   VISOR DE GALERÍA DE 8 FOTOS (LIGHTBOX)
+   ========================================================================== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  transition: opacity 0.28s var(--ease-silk);
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox.is-open {
+  opacity: 1;
+}
+
+.lightbox__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(24, 14, 13, 0.88);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.lightbox__content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  transform: scale(0.96);
+  transition: transform 0.28s var(--ease-silk);
+}
+
+.lightbox.is-open .lightbox__content {
+  transform: scale(1);
+}
+
+.lightbox__close {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(250, 245, 236, 0.45);
+  background: rgba(48, 22, 22, 0.78);
+  color: #fbf7ef;
+  font-size: 1.55rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox__card {
+  width: 100%;
+  padding: 10px 10px 12px;
+  background: #fbf8f1;
+  border-radius: 3px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lightbox__img {
+  width: 100%;
+  max-height: 68dvh;
+  object-fit: contain;
+  background: #ece5d8;
+  display: block;
+}
+
+.lightbox__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+}
+
+.lightbox__nav {
+  width: 40px;
+  height: 36px;
+  border: 1.5px dashed var(--crimson);
+  border-radius: 5px;
+  background: var(--linen-surface);
+  color: var(--crimson);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.lightbox__nav:active {
+  transform: scale(0.94);
+  background: #efe7d8;
+}
+
+.lightbox__counter {
+  font-family: var(--font-ui);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--slate-dark);
+  letter-spacing: 0.04em;
 }
 
 /* ==========================================================================
